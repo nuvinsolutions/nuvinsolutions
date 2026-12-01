@@ -7,12 +7,12 @@ import { Container } from "@/components/layout/Container";
 import { capabilities } from "@/data/home";
 import type { ServiceSlug } from "@/lib/types";
 
-const goals: { label: string; slug: ServiceSlug }[] = [
+const goals = [
   { label: "Get more enquiries", slug: "digital-marketing" },
   { label: "Launch or improve my website", slug: "web-development" },
   { label: "Build a digital product", slug: "saas-development" },
   { label: "Grow my social presence", slug: "social-media-management" },
-];
+] satisfies [{ label: string; slug: ServiceSlug }, ...{ label: string; slug: ServiceSlug }[]];
 
 const serviceIcons = {
   "web-development": Globe2,

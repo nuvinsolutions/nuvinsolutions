@@ -56,7 +56,7 @@ export const capabilities = {
       description: "Consistent social content that keeps your brand visible and engaging.",
       services: ["Social Media Strategy", "Content Planning", "Creative Post Design", "Social Media Management", "Audience Engagement"],
     },
-  ] satisfies Capability[],
+  ] satisfies [Capability, ...Capability[]],
 };
 
 export const partnership = {
