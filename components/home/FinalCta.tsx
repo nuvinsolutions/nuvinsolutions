@@ -22,7 +22,7 @@ export function FinalCta() {
               {finalCta.eyebrow}
               <span aria-hidden className="h-px w-8 bg-sky" />
             </p>
-            <h2 id="cta-title" className="font-display text-3xl leading-tight font-bold tracking-tight text-white sm:text-4xl md:text-5xl">
+            <h2 id="cta-title" className="home-section-heading font-display text-3xl leading-tight font-bold tracking-tight text-white sm:text-4xl md:text-5xl">
               {finalCta.title.before}<br />
               <span className="text-sky">{finalCta.title.emphasis}</span>
             </h2>
@@ -31,7 +31,7 @@ export function FinalCta() {
             <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
               <Link
                 href={finalCta.cta.href}
-                className="group inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded-xl bg-white px-6 py-3 text-sm font-semibold text-royal shadow-sm transition-colors hover:bg-[#EEF4FF]"
+                className="button-interactive button-light group inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold text-royal"
               >
                 {finalCta.cta.label}
                 <ArrowRight aria-hidden className="size-4 transition-transform duration-200 group-hover:translate-x-1" />
@@ -41,15 +41,13 @@ export function FinalCta() {
                   href={`https://wa.me/${whatsappPhone}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded-xl border border-white/45 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+                  className="button-interactive button-secondary-on-dark inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold text-white"
                 >
                   WhatsApp us <ArrowUpRight aria-hidden className="size-4" />
                 </a>
               )}
             </div>
-            <p className="mt-5 text-xs font-medium tracking-wide text-white/65 sm:text-sm">
-              A clear first conversation. No need to have every detail figured out.
-            </p>
+          
           </Reveal>
         </div>
       </Container>

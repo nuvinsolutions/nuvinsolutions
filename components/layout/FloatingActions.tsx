@@ -9,6 +9,7 @@ const defaultMessage = "Hi Nuvin Solutions, I have a question about your service
 
 export function FloatingActions() {
   const [showBackToTop, setShowBackToTop] = useState(false);
+  const [nearPageEnd, setNearPageEnd] = useState(false);
   const [whatsappOpen, setWhatsappOpen] = useState(false);
   const [message, setMessage] = useState("");
   const whatsappPhone = realValue(site.phone)?.replace(/\D/g, "");
@@ -17,15 +18,27 @@ export function FloatingActions() {
     : undefined;
 
   useEffect(() => {
-    const updateVisibility = () => setShowBackToTop(window.scrollY > 320);
+    const updateVisibility = () => {
+      setShowBackToTop(window.scrollY > 320);
+      setNearPageEnd(
+        document.documentElement.scrollHeight - window.scrollY - window.innerHeight < 120,
+      );
+    };
     updateVisibility();
+    const observer = new ResizeObserver(updateVisibility);
+    observer.observe(document.documentElement);
     window.addEventListener("scroll", updateVisibility, { passive: true });
-    return () => window.removeEventListener("scroll", updateVisibility);
+    window.addEventListener("resize", updateVisibility);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", updateVisibility);
+      window.removeEventListener("resize", updateVisibility);
+    };
   }, []);
 
   return (
     <>
-      {showBackToTop && (
+      {showBackToTop && !nearPageEnd && (
         <button
           type="button"
           aria-label="Back to top"
@@ -35,7 +48,7 @@ export function FloatingActions() {
               behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
             })
           }
-          className="fixed bottom-5 left-5 z-40 inline-flex size-12 items-center justify-center rounded-full border border-[#E2E8F1] bg-white text-navy shadow-[0_8px_24px_rgba(11,31,58,0.16)] transition-colors hover:border-[#1F4FD8]/30 hover:text-[#1F4FD8]"
+          className="floating-action-button fixed left-5 z-40 inline-flex size-12 items-center justify-center rounded-full border border-[#E2E8F1] bg-white text-navy shadow-[0_8px_24px_rgba(11,31,58,0.16)] transition-colors hover:border-[#1F4FD8]/30 hover:text-[#1F4FD8]"
         >
           <ArrowUp aria-hidden className="size-5" />
         </button>
@@ -99,16 +112,18 @@ export function FloatingActions() {
               </a>
             </section>
           )}
-          <button
-            type="button"
-            aria-label={whatsappOpen ? "Close WhatsApp chat" : "Open WhatsApp chat"}
-            aria-expanded={whatsappOpen}
-            aria-controls="whatsapp-support"
-            onClick={() => setWhatsappOpen((open) => !open)}
-            className="fixed right-5 bottom-5 z-40 inline-flex size-14 items-center justify-center rounded-full border-2 border-white/70 bg-[#315EEA] text-white shadow-[0_8px_24px_rgba(31,79,216,0.4)] transition-colors hover:bg-[#244FD8]"
-          >
-            {whatsappOpen ? <X aria-hidden className="size-6" /> : <MessageCircle aria-hidden className="size-6" />}
-          </button>
+          {!nearPageEnd && (
+            <button
+              type="button"
+              aria-label={whatsappOpen ? "Close WhatsApp chat" : "Open WhatsApp chat"}
+              aria-expanded={whatsappOpen}
+              aria-controls="whatsapp-support"
+              onClick={() => setWhatsappOpen((open) => !open)}
+              className="floating-action-button fixed right-5 z-40 inline-flex size-14 items-center justify-center rounded-full border-2 border-white/70 bg-[#315EEA] text-white shadow-[0_8px_24px_rgba(31,79,216,0.4)] transition-colors hover:bg-[#244FD8]"
+            >
+              {whatsappOpen ? <X aria-hidden className="size-6" /> : <MessageCircle aria-hidden className="size-6" />}
+            </button>
+          )}
         </>
       )}
     </>

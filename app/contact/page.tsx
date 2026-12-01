@@ -3,6 +3,7 @@ import { Clock3, Mail, MapPin, Phone } from "lucide-react";
 import { Reveal } from "@/components/animations/Reveal";
 import { Container } from "@/components/layout/Container";
 import { ContactForm } from "@/components/contact/ContactForm";
+import { Button } from "@/components/ui/Button";
 import { site } from "@/data/site";
 import { realValue } from "@/lib/utils";
 
@@ -15,6 +16,10 @@ export default function ContactPage() {
   const email = realValue(site.email);
   const phone = realValue(site.phone);
   const location = realValue(site.location);
+  const whatsappPhone = phone?.replace(/\D/g, "");
+  const whatsappHref = whatsappPhone
+    ? `https://wa.me/${whatsappPhone}?text=${encodeURIComponent("Hi Nuvin Solutions, I'd like to discuss a project.")}`
+    : undefined;
 
   return (
     <>
@@ -26,7 +31,7 @@ export default function ContactPage() {
               START A CONVERSATION
             </p>
             <h1 id="contact-title" className="hero-title max-w-[18ch]">
-              Tell Us What You&apos;re Ready to <span className="text-royal">Build</span>
+              Tell Us What You&apos;re Ready to <span className="text-gradient-blue">Build</span>
             </h1>
             <p className="text-lg mt-6 max-w-[62ch] text-slate">
               Share a few details about your project. We&apos;ll help you define the next step and recommend a practical way forward.
@@ -39,7 +44,7 @@ export default function ContactPage() {
         <Container className="grid gap-8 lg:grid-cols-12 lg:items-start lg:gap-12">
           <Reveal className="lg:col-span-4">
             <p className="mb-5 font-ui text-xs font-semibold tracking-[0.16em] text-royal md:text-sm">GET IN TOUCH</p>
-            <h2 className="text-h2 max-w-[12ch]">Let&apos;s discuss your next move.</h2>
+            <h2 className="text-h2 max-w-[12ch]">Let&apos;s discuss your next move</h2>
             <p className="mt-5 max-w-[38ch] text-base leading-7 text-slate">
               No complicated process. Send the essentials, and we&apos;ll respond with useful next steps.
             </p>
@@ -87,11 +92,17 @@ export default function ContactPage() {
                 Usually within one business day.
               </p>
             </div>
+            {whatsappHref && (
+              <Button href={whatsappHref} external variant="secondary" className="mt-4 w-full sm:w-fit">
+                Chat on WhatsApp instead
+              </Button>
+            )}
           </Reveal>
 
           <Reveal delay={0.08} className="lg:col-span-7 lg:col-start-6">
             <div className="rounded-[1.4rem] border border-[#D3DAE5] bg-[#F8FAFD] p-5 sm:p-8">
               <p className="mb-6 font-ui text-[0.6875rem] font-semibold tracking-[0.14em] text-royal">PROJECT ENQUIRY</p>
+              <p className="mb-5 -mt-3 text-sm text-slate">A few details are enough to get started. Phone and budget are optional.</p>
               <ContactForm />
             </div>
           </Reveal>

@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, BadgeCheck, Code2, Globe2, Megaphone, Plus, Share2 } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BadgeCheck, Code2, Globe2, Megaphone, MessageCircle, Share2 } from "lucide-react";
 import { Reveal } from "@/components/animations/Reveal";
 import { Container } from "@/components/layout/Container";
 import { Button } from "@/components/ui/Button";
+import { site } from "@/data/site";
+import { realValue } from "@/lib/utils";
+import { FeaturedCaseStudies } from "@/components/work/FeaturedCaseStudies";
 
 export const metadata: Metadata = {
   title: "Our Services | Web Development, SaaS, Digital Marketing & Social Media | Nuvin Solutions",
@@ -43,59 +46,33 @@ const services = [
 ];
 
 const reasons = [
-  { title: "One team, one workflow", text: "Build, launch and promote without juggling agencies." },
-  { title: "SEO built in", text: "Every site we build is search-ready from day one." },
-  { title: "Transparent communication", text: "Regular updates, clear timelines, no surprises." },
-  { title: "Built for growth", text: "Solutions that scale as your business does." },
-];
-
-const process = [
-  { title: "Discover", text: "We learn about your goals, audience and what success needs to look like." },
-  { title: "Plan", text: "We agree on the scope, priorities and a clear route forward." },
-  { title: "Build", text: "We bring the plan to life and keep you informed as the work takes shape." },
-  { title: "Launch & Grow", text: "We prepare your launch and help you take the next step with confidence." },
+  { title: "One team across the journey", text: "Bring website, SaaS and marketing work together under one team and shared priorities." },
+  { title: "Scope agreed before work starts", text: "Set clear deliverables, responsibilities and a realistic timeline before production begins." },
+  { title: "Search considered from day one", text: "Website structure and on-page SEO foundations are considered during development." },
+  { title: "A clear next step after launch", text: "Plan support and improvements around how your website or product evolves." },
 ];
 
 const bundles = [
-  { title: "Launch Package", combination: ["Website", "SEO setup"], description: "A strong, search-ready foundation for your next launch." },
-  { title: "Growth Package", combination: ["Website", "Digital Marketing", "Social Media"], description: "A connected presence that helps more of the right people find you." },
-  { title: "Product Package", combination: ["SaaS build", "Marketing launch"], description: "Bring your software product to market with a clear launch plan." },
-];
-
-const faqs = [
   {
-    question: "Which service should I start with?",
-    answer: "Start with the goal you need to reach. If you need a stronger online presence, a website may be the first step. If the product is ready but needs more visibility, SEO or digital marketing may fit better. We can help you decide after learning about your business.",
+    title: "Website + SEO",
+    combination: ["Website", "SEO setup"],
+    benefit: "Customers can see what you offer, while search engines get clear pages to understand.",
   },
   {
-    question: "Can I hire Nuvin Solutions for just one service?",
-    answer: "Yes. You can work with us on a single service, such as web development, SaaS development, digital marketing or social media management. We can also connect services when your goals call for a broader solution.",
+    title: "Website + Marketing + Social",
+    combination: ["Website", "Digital Marketing", "Social Media"],
+    benefit: "Your website, ads and social posts share one message and guide people to the same next step.",
   },
   {
-    question: "How long does a website or SaaS project take?",
-    answer: "Timelines depend on the project scope, features, content and integrations. Once we understand what you need, we will outline a realistic schedule before work begins.",
-  },
-  {
-    question: "Do you offer monthly social media packages?",
-    answer: "Social media management can be arranged as an ongoing monthly engagement. The scope can include content planning, post design, scheduling, community management and performance reporting.",
-  },
-  {
-    question: "Do you provide support after launch?",
-    answer: "Yes. We can discuss post-launch support based on your website or product, including updates, maintenance and improvements as your needs change.",
+    title: "SaaS Product + Launch Marketing",
+    combination: ["SaaS development", "Marketing launch"],
+    benefit: "Build the core product and explain it to potential customers with a clear launch plan.",
   },
 ];
-
-const faqJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: faqs.map((faq) => ({
-    "@type": "Question",
-    name: faq.question,
-    acceptedAnswer: { "@type": "Answer", text: faq.answer },
-  })),
-};
 
 export default function ServicesPage() {
+  const whatsappPhone = realValue(site.phone)?.replace(/\D/g, "");
+
   return (
     <>
       <section aria-labelledby="services-hero-title" className="hero-tint relative overflow-hidden">
@@ -106,7 +83,7 @@ export default function ServicesPage() {
               SERVICES THAT WORK TOGETHER
             </p>
             <h1 id="services-hero-title" className="hero-title max-w-[20ch]">
-              Digital Services That Help Your Business <span className="text-royal">Grow</span>
+              Digital Services That Help Your Business <span className="text-gradient-blue">Grow</span>
             </h1>
             <p className="text-lg mt-6 max-w-[62ch] text-slate">
               From building your website to marketing it, Nuvin Solutions handles everything you need to launch, scale and stay visible online.
@@ -123,7 +100,7 @@ export default function ServicesPage() {
         <Container>
           <Reveal className="max-w-3xl">
             <p className="mb-5 font-ui text-xs font-semibold tracking-[0.16em] text-royal md:text-sm">WHAT WE OFFER</p>
-            <h2 id="services-grid-title" className="text-h2">The right expertise for your next step.</h2>
+            <h2 id="services-grid-title" className="text-h2">The right expertise for your next step</h2>
           </Reveal>
 
           <div className="mt-9 grid gap-5 md:mt-12 md:grid-cols-2 md:gap-6">
@@ -131,23 +108,29 @@ export default function ServicesPage() {
               const Icon = service.icon;
               return (
                 <Reveal key={service.slug} delay={index * 0.06} className="h-full">
-                  <article className="group relative flex h-full flex-col overflow-hidden rounded-[1.4rem] border border-[#D3DAE5] bg-white p-6 transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:border-royal hover:shadow-[0_20px_48px_-34px_rgba(31,79,216,0.3)] sm:p-8">
-                    <span aria-hidden className="absolute inset-x-0 top-0 h-1 bg-transparent transition-colors duration-300 group-hover:bg-royal" />
-                    <span className="grid size-14 place-items-center rounded-2xl bg-royal text-white shadow-[0_8px_20px_-12px_rgba(31,79,216,0.75)] transition-transform duration-300 group-hover:rotate-[-4deg]">
-                      <Icon aria-hidden className="size-6" strokeWidth={1.8} />
-                    </span>
-                    <h3 className="mt-6 font-display text-xl font-bold tracking-tight text-navy sm:text-2xl">{service.title}</h3>
+                  <article className="group relative flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-[#C9D9F5] bg-[linear-gradient(145deg,#FFFFFF_0%,#F7FAFF_52%,#EEF5FF_100%)] p-6 shadow-[0_12px_36px_-30px_rgba(11,31,58,0.35)] transition-all duration-300 hover:-translate-y-1 hover:border-royal hover:shadow-[0_22px_50px_-32px_rgba(31,79,216,0.32)] focus-within:border-royal sm:p-8">
+                    <div aria-hidden className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-royal via-sky to-transparent opacity-80 transition-opacity group-hover:opacity-100" />
+                    <div className="flex items-center justify-between">
+                      <span className="grid size-13 place-items-center rounded-2xl bg-[#EAF2FF] text-royal transition-colors duration-300 group-hover:bg-royal group-hover:text-white">
+                        <Icon aria-hidden className="size-6" strokeWidth={1.8} />
+                      </span>
+                      <span className="font-ui text-xs font-semibold tracking-[0.14em] text-[#9AAAC1]">0{index + 1} / 04</span>
+                    </div>
+                    <h3 className="mt-6 font-display text-2xl font-bold tracking-tight text-navy sm:text-[1.75rem]">{service.title}</h3>
                     <p className="mt-2 max-w-[48ch] text-[0.9375rem] leading-relaxed text-slate">{service.description}</p>
-                    <ul className="mt-5 space-y-2.5">
+                    <ul aria-label={`${service.title} includes`} className="mt-6 border-y border-[#E8EEF7] py-2">
                       {service.points.map((point) => (
-                        <li key={point} className="flex items-start gap-2.5 text-sm leading-6 text-slate">
+                        <li key={point} className="flex items-start gap-3 py-2 text-sm leading-6 text-slate">
                           <BadgeCheck aria-hidden className="mt-1 size-4 shrink-0 text-royal" strokeWidth={1.8} />
                           {point}
                         </li>
                       ))}
                     </ul>
-                    <Link href={`/services/${service.slug}`} className="group/link mt-7 inline-flex w-fit items-center gap-2 text-sm font-semibold text-royal">
-                      Learn more <ArrowRight aria-hidden className="size-4 transition-transform duration-200 group-hover/link:translate-x-1" />
+                    <Link href={`/services/${service.slug}`} className="group/link mt-auto flex min-h-12 items-center justify-between gap-4 rounded-xl bg-royal px-4 py-3 font-semibold text-white shadow-[0_8px_20px_-12px_rgba(31,79,216,0.7)] transition-all duration-200 hover:bg-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal">
+                      <span>Explore {service.title}</span>
+                      <span className="grid size-8 shrink-0 place-items-center rounded-full bg-white/15 transition-transform duration-200 group-hover/link:translate-x-1">
+                        <ArrowRight aria-hidden className="size-4" />
+                      </span>
                     </Link>
                   </article>
                 </Reveal>
@@ -157,11 +140,12 @@ export default function ServicesPage() {
         </Container>
       </section>
 
-      <section aria-labelledby="why-title" className="bg-[#F4F6F9] py-16 md:py-20 lg:py-24">
-        <Container className="grid gap-9 lg:grid-cols-12 lg:items-start lg:gap-14">
+      <section aria-labelledby="why-title" className="relative isolate overflow-hidden bg-navy py-16 text-white md:py-20 lg:py-24">
+        <div aria-hidden className="pointer-events-none absolute -right-40 -top-48 -z-10 size-[34rem] rounded-full bg-royal/20 blur-3xl" />
+        <Container className="relative grid gap-9 lg:grid-cols-12 lg:items-start lg:gap-14">
           <Reveal className="lg:col-span-4">
             <p className="mb-5 font-ui text-xs font-semibold tracking-[0.16em] text-royal md:text-sm">WHY NUVIN</p>
-            <h2 id="why-title" className="text-h2 max-w-[14ch]">Why Businesses Choose Nuvin Solutions</h2>
+            <h2 id="why-title" className="text-h2 max-w-[14ch] text-white">Why Businesses Choose Nuvin Solutions</h2>
           </Reveal>
           <div className="grid gap-3 sm:grid-cols-2 lg:col-span-7 lg:col-start-6">
             {reasons.map((reason, index) => (
@@ -177,48 +161,43 @@ export default function ServicesPage() {
         </Container>
       </section>
 
-      <section aria-labelledby="service-process-title" className="relative isolate overflow-hidden bg-navy py-16 text-white md:py-20 lg:py-24">
-        <div aria-hidden className="pointer-events-none absolute -right-40 -top-48 -z-10 size-[34rem] rounded-full bg-royal/20 blur-3xl" />
-        <Container className="relative">
-          <Reveal className="max-w-3xl">
-            <p className="mb-5 font-ui text-xs font-semibold tracking-[0.16em] text-sky md:text-sm">A CLEAR PATH FORWARD</p>
-            <h2 id="service-process-title" className="text-h2 max-w-[16ch] text-white">How We Work</h2>
-            <p className="text-lead mt-5 max-w-[52ch] text-on-navy-muted">A shared process keeps the project focused, transparent and moving.</p>
-          </Reveal>
-          <ol className="mt-12 grid gap-8 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4 lg:gap-7">
-            {process.map((step, index) => (
-              <Reveal as="li" key={step.title} delay={index * 0.07} className="h-full">
-                <p aria-hidden className="font-display text-5xl leading-none font-semibold tracking-[-0.06em] text-sky/55 md:text-6xl">0{index + 1}</p>
-                <h3 className="mt-5 font-display text-xl font-semibold tracking-tight text-white md:text-2xl">{step.title}</h3>
-                <p className="mt-3 max-w-[34ch] text-sm leading-relaxed text-on-navy-muted md:text-[0.9375rem]">{step.text}</p>
-              </Reveal>
-            ))}
-          </ol>
-        </Container>
-      </section>
-
       <section aria-labelledby="bundles-title" className="bg-white py-16 md:py-20 lg:py-24">
         <Container>
           <Reveal className="max-w-3xl">
             <p className="mb-5 font-ui text-xs font-semibold tracking-[0.16em] text-royal md:text-sm">SERVICES, CONNECTED</p>
-            <h2 id="bundles-title" className="text-h2">Better Together</h2>
-            <p className="text-lg mt-5 max-w-[54ch]">Bring the right services together around one business goal. Every package is scoped to your project no public price list, no one-size-fits-all plan.</p>
+            <h2 id="bundles-title" className="text-h2">Simple service bundles for your next goal</h2>
+            <p className="text-lg mt-5 max-w-[58ch]">Choose a practical combination and see, in simple terms, how it can help your business.</p>
           </Reveal>
           <div className="mt-9 grid gap-4 md:mt-12 md:grid-cols-3 md:gap-5">
             {bundles.map((bundle, index) => (
               <Reveal key={bundle.title} delay={index * 0.07} className="h-full">
-                <article className="flex h-full flex-col rounded-2xl border border-[#D9E0EA] bg-white p-6 sm:p-7">
-                  <p className="font-ui text-[0.6875rem] font-semibold tracking-[0.15em] text-royal">0{index + 1} / SERVICE BUNDLE</p>
+                <article className="flex h-full flex-col rounded-2xl border border-[#C9D9F5] bg-[linear-gradient(145deg,#FFFFFF_0%,#F7FAFF_55%,#EEF5FF_100%)] p-6 shadow-[0_12px_36px_-30px_rgba(11,31,58,0.35)] sm:p-7">
+                  <p className="font-ui text-[0.6875rem] font-semibold tracking-[0.15em] text-royal">BUNDLE 0{index + 1}</p>
                   <h3 className="mt-4 font-display text-xl font-bold tracking-tight text-navy sm:text-2xl">{bundle.title}</h3>
-                  <p className="mt-3 text-sm leading-6 text-slate">{bundle.description}</p>
-                  <ul className="mt-6 flex flex-wrap gap-2">
+                  <div className="mt-5">
+                    <p className="font-ui text-[0.65rem] font-semibold tracking-[0.13em] text-royal">HOW THIS HELPS YOU</p>
+                    <p className="mt-2 text-sm leading-6 text-slate">{bundle.benefit}</p>
+                  </div>
+                  <ul aria-label={`${bundle.title} includes`} className="mt-5 flex flex-wrap gap-2">
                     {bundle.combination.map((item) => (
                       <li key={item} className="rounded-full border border-[#D6E3F8] bg-[#F2F7FF] px-3 py-1.5 text-xs font-medium text-[#1747A8]">{item}</li>
                     ))}
                   </ul>
-                  <Link href="/contact" className="group/link mt-auto inline-flex w-fit items-center gap-2 pt-7 text-sm font-semibold text-royal">
-                    Request a quote <ArrowRight aria-hidden className="size-4 transition-transform duration-200 group-hover/link:translate-x-1" />
-                  </Link>
+                  {whatsappPhone && (
+                    <a
+                      href={`https://wa.me/${whatsappPhone}?text=${encodeURIComponent(`Hi Nuvin Solutions, I'm interested in the ${bundle.title} bundle. Can you tell me more?`)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Discuss the ${bundle.title} bundle on WhatsApp (opens in a new tab)`}
+                      className="group/link mt-auto inline-flex min-h-11 items-center justify-between gap-3 pt-7 text-sm font-semibold text-royal transition-colors hover:text-navy"
+                    >
+                      <span className="inline-flex items-center gap-2">
+                        <MessageCircle aria-hidden className="size-4" />
+                        Discuss this bundle on WhatsApp
+                      </span>
+                      <ArrowUpRight aria-hidden className="size-4 shrink-0 transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
+                    </a>
+                  )}
                 </article>
               </Reveal>
             ))}
@@ -226,28 +205,7 @@ export default function ServicesPage() {
         </Container>
       </section>
 
-      <section aria-labelledby="services-faq-title" className="bg-[#F4F6F9] py-16 md:py-20 lg:py-24">
-        <Container>
-          <Reveal className="max-w-3xl">
-            <p className="mb-5 font-ui text-xs font-semibold tracking-[0.16em] text-royal md:text-sm">ANSWERS TO YOUR QUESTIONS</p>
-            <h2 id="services-faq-title" className="text-h2">Frequently Asked Questions</h2>
-          </Reveal>
-          <div className="mt-8 grid gap-3 md:mt-10 md:grid-cols-2 md:gap-4">
-            {faqs.map((faq, index) => (
-              <Reveal key={faq.question} delay={index * 0.04}>
-                <details className="group h-full rounded-2xl border border-[#D9DEE7] bg-white px-5 py-4 sm:px-6 sm:py-5">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-5 font-display text-base font-semibold leading-snug text-navy marker:hidden sm:text-lg [&::-webkit-details-marker]:hidden">
-                    {faq.question}
-                    <Plus aria-hidden className="size-5 shrink-0 text-royal transition-transform duration-200 group-open:rotate-45" />
-                  </summary>
-                  <p className="mt-4 max-w-[60ch] pr-7 text-sm leading-relaxed text-slate sm:text-[0.9375rem]">{faq.answer}</p>
-                </details>
-              </Reveal>
-            ))}
-          </div>
-        </Container>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c") }} />
-      </section>
+      <FeaturedCaseStudies />
 
       <section aria-labelledby="service-cta-title" className="bg-white py-16 md:py-20 lg:py-24">
         <Container>

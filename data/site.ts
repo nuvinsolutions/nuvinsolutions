@@ -14,7 +14,7 @@ export const site: SiteConfig = {
     "Nuvin Solutions is a remote-first agency in Lahore, Pakistan, building SEO-optimised websites, SaaS products and digital marketing for growing businesses.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   email: "nuvinsolutions@gmail.com",
-  phone: "+92 324 4022046",
+  phone: "+92 333 4386641",
   location: "Lahore, Pakistan (remote-first)",
   socials: [
     // { label: "LinkedIn", url: "https://www.linkedin.com/company/…" },

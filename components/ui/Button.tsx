@@ -6,11 +6,11 @@ type Variant = "primary" | "accent" | "secondary" | "secondaryOnDark";
 type Size = "md" | "sm";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-royal text-white hover:bg-[#1a43bb]",
+  primary: "button-primary text-white",
   // Orange buttons use NAVY text (5.4:1). White on orange fails contrast.
-  accent: "bg-orange text-navy hover:bg-[#ff7d42]",
-  secondary: "border border-navy text-navy hover:bg-ice",
-  secondaryOnDark: "border border-white/40 text-white hover:bg-white/10",
+  accent: "button-accent text-navy",
+  secondary: "button-secondary text-navy",
+  secondaryOnDark: "button-secondary-on-dark text-white",
 };
 
 const sizes: Record<Size, string> = {
@@ -33,8 +33,8 @@ type ButtonProps =
 export function Button(props: ButtonProps) {
   const { variant = "primary", size = "md", arrow = true, className, children } = props;
   const classes = cn(
-    "group inline-flex items-center justify-center gap-2 rounded-[10px] font-semibold whitespace-nowrap",
-    "transition-colors duration-200 ease-nuvin disabled:cursor-not-allowed disabled:opacity-60",
+    "button-interactive group inline-flex items-center justify-center gap-2 rounded-[10px] font-semibold whitespace-nowrap",
+    "disabled:cursor-not-allowed disabled:opacity-60",
     variants[variant],
     sizes[size],
     className,

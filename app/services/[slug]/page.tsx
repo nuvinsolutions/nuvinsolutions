@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, BadgeCheck, ChevronRight, Plus } from "lucide-react";
+import { ArrowRight, BadgeCheck, ChevronRight, MessageCircle } from "lucide-react";
 import { Reveal } from "@/components/animations/Reveal";
 import { Container } from "@/components/layout/Container";
 import { Button } from "@/components/ui/Button";
 import { getServicePage, servicePages } from "@/data/service-pages";
+import { site } from "@/data/site";
+import { realValue } from "@/lib/utils";
 
 type ServicePageProps = {
   params: Promise<{ slug: string }>;
@@ -50,15 +52,8 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
 
   if (!service) notFound();
 
-  const faqJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: service.faq.map((faq) => ({
-      "@type": "Question",
-      name: faq.question,
-      acceptedAnswer: { "@type": "Answer", text: faq.answer },
-    })),
-  };
+  const whatsappPhone = realValue(site.phone)?.replace(/\D/g, "");
+  const serviceName = service.title.replace(/\s*\|.*$/, "");
 
   return (
     <>
@@ -85,7 +80,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
             </p>
             <h1 id="service-title" className="hero-title mt-6 max-w-[20ch] text-navy">
               {service.headline.before}{" "}
-              <span className="text-royal">{service.headline.emphasis}</span>
+              <span className="text-gradient-blue">{service.headline.emphasis}</span>
             </h1>
             <p className="mt-6 max-w-[62ch] text-lg leading-relaxed text-slate">{service.intro}</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -128,7 +123,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
         <Container>
           <Reveal className="max-w-3xl">
             <p className="mb-5 font-ui text-xs font-semibold tracking-[0.16em] text-royal md:text-sm">WHAT’S INCLUDED</p>
-            <h2 id="service-included-title" className="text-h2">A complete service, <span className="text-royal">built around your needs.</span></h2>
+            <h2 id="service-included-title" className="text-h2">A complete service, <span className="text-gradient-blue">built around your needs</span></h2>
             <p className="mt-5 max-w-[66ch] text-base leading-relaxed text-slate sm:text-lg">{service.includedLead}</p>
           </Reveal>
 
@@ -146,34 +141,11 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
         </Container>
       </section>
 
-      <section aria-labelledby="service-process-title" className="bg-white py-16 md:py-20 lg:py-24">
-        <Container>
-          <Reveal className="max-w-3xl">
-            <p className="mb-5 font-ui text-xs font-semibold tracking-[0.16em] text-royal md:text-sm">HOW WE WORK</p>
-            <h2 id="service-process-title" className="text-h2">A clear process, <span className="text-royal">from start to launch.</span></h2>
-            <p className="mt-5 max-w-[66ch] text-base leading-relaxed text-slate sm:text-lg">{service.processLead}</p>
-          </Reveal>
-
-          <ol className="mt-9 grid gap-4 sm:grid-cols-2 lg:mt-12 lg:grid-cols-4">
-            {service.process.map((step, index) => (
-              <Reveal as="li" key={step.title} delay={index * 0.06} className="h-full">
-                <article className="h-full rounded-2xl border border-line bg-white p-5 sm:p-6">
-                  <p className="font-ui text-xs font-semibold tracking-[0.14em] text-royal">STEP 0{index + 1}</p>
-                  <h3 className="mt-4 font-display text-lg font-semibold tracking-tight text-navy">{step.title}</h3>
-                  <p className="mt-2 inline-flex rounded-full bg-ice px-3 py-1 text-xs font-semibold text-royal">{step.timeframe}</p>
-                  <p className="mt-4 text-sm leading-relaxed text-slate">{step.detail}</p>
-                </article>
-              </Reveal>
-            ))}
-          </ol>
-        </Container>
-      </section>
-
       <section aria-labelledby="service-packages-title" className="bg-[#F4F6F9] py-16 md:py-20 lg:py-24">
         <Container>
           <Reveal className="max-w-3xl">
-            <p className="mb-5 font-ui text-xs font-semibold tracking-[0.16em] text-royal md:text-sm">WAYS TO GET STARTED</p>
-            <h2 id="service-packages-title" className="text-h2">A scope that fits <span className="text-royal">your stage.</span></h2>
+            <p className="mb-5 font-ui text-xs font-semibold tracking-[0.16em] text-royal md:text-sm">SIMPLE STARTING PACKAGES</p>
+            <h2 id="service-packages-title" className="text-h2">Choose a package that suits <span className="text-gradient-blue">your needs</span></h2>
             <p className="mt-5 max-w-[66ch] text-base leading-relaxed text-slate sm:text-lg">{service.packageLead}</p>
           </Reveal>
 
@@ -181,7 +153,9 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
             {service.packages.map((plan, index) => (
               <Reveal as="li" key={plan.name} delay={index * 0.06} className="h-full">
                 <article className="flex h-full flex-col rounded-2xl border border-line bg-white p-6 sm:p-7">
-                  <p className="font-ui text-xs font-semibold tracking-[0.14em] text-royal">0{index + 1} / STARTING POINT</p>
+                  <p className="font-ui text-xs font-semibold tracking-[0.14em] text-royal">
+                    0{index + 1} / {["STARTING POINT", "GROWTH OPTION", "CUSTOM SOLUTION"][index]}
+                  </p>
                   <h3 className="mt-4 font-display text-xl font-bold tracking-tight text-navy">{plan.name}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-slate">{plan.description}</p>
                   <ul className="mt-5 space-y-3">
@@ -192,38 +166,30 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                       </li>
                     ))}
                   </ul>
-                  <Link href="/contact" className="group/link mt-auto inline-flex w-fit items-center gap-2 pt-7 text-sm font-semibold text-royal">
-                    Request a tailored quote
-                    <ArrowRight aria-hidden className="size-4 transition-transform duration-200 group-hover/link:translate-x-1" />
-                  </Link>
+                  {whatsappPhone ? (
+                    <div className="mt-auto pt-6">
+                      <a
+                        href={`https://wa.me/${whatsappPhone}?text=${encodeURIComponent(`Hi Nuvin Solutions, I'd like a tailored quote for the ${plan.name} package for ${serviceName}.`)}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Request a tailored quote for the ${plan.name} ${serviceName} package on WhatsApp (opens in a new tab)`}
+                        className="group/link inline-flex min-h-11 w-full items-center justify-between gap-3 rounded-xl bg-royal px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-navy"
+                      >
+                        <span>Request a tailored quote</span>
+                        <MessageCircle aria-hidden className="size-4 shrink-0" />
+                      </a>
+                    </div>
+                  ) : (
+                    <Link href="/contact" className="group/link mt-auto inline-flex w-fit items-center gap-2 pt-7 text-sm font-semibold text-royal">
+                      Request a tailored quote
+                      <ArrowRight aria-hidden className="size-4 transition-transform duration-200 group-hover/link:translate-x-1" />
+                    </Link>
+                  )}
                 </article>
               </Reveal>
             ))}
           </ul>
         </Container>
-      </section>
-
-      <section aria-labelledby="service-faq-title" className="bg-white py-16 md:py-20 lg:py-24">
-        <Container>
-          <Reveal className="max-w-3xl">
-            <p className="mb-5 font-ui text-xs font-semibold tracking-[0.16em] text-royal md:text-sm">ANSWERS TO YOUR QUESTIONS</p>
-            <h2 id="service-faq-title" className="text-h2">Frequently asked questions</h2>
-          </Reveal>
-          <div className="mt-8 grid items-start gap-3 md:mt-10 md:grid-cols-2 md:gap-4">
-            {service.faq.map((faq, index) => (
-              <Reveal key={faq.question} delay={index * 0.04} className="w-full self-start">
-                <details className="group rounded-2xl border border-line bg-white px-5 py-4 sm:px-6 sm:py-5">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-5 font-display text-base font-semibold leading-snug text-navy marker:hidden sm:text-lg [&::-webkit-details-marker]:hidden">
-                    {faq.question}
-                    <Plus aria-hidden className="size-5 shrink-0 text-royal transition-transform duration-200 group-open:rotate-45" />
-                  </summary>
-                  <p className="mt-4 max-w-[60ch] pr-7 text-sm leading-relaxed text-slate sm:text-[0.9375rem]">{faq.answer}</p>
-                </details>
-              </Reveal>
-            ))}
-          </div>
-        </Container>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c") }} />
       </section>
 
       <section aria-labelledby="service-cta-title" className="bg-[#F4F6F9] py-16 md:py-20 lg:py-24">

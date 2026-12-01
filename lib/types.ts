@@ -24,7 +24,14 @@ export interface Project {
   year?: number;
   featured: boolean;
   liveUrl?: string;
-  caseStudy?: { intro: string; challenge: string; solution: string; highlights: string[] };
+  caseStudy?: {
+    intro: string;
+    challenge: string;
+    solution: string;
+    outcome?: string;
+    highlights: string[];
+    overview: { industry: string; projectType: string; services: string[]; platform: string };
+  };
   isPlaceholder: boolean;
 }
 

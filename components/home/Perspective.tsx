@@ -31,8 +31,8 @@ export function Perspective() {
           <p className="mb-5 font-ui text-xs font-semibold tracking-[0.17em] text-royal md:text-sm">
             {perspective.eyebrow}
           </p>
-          <h2 id="perspective-title" className="text-h2 max-w-[13ch]">
-            A Partner<br /><span className="text-royal">Not a Vendor.</span>
+          <h2 id="perspective-title" className="home-section-heading text-h2 max-w-[13ch]">
+            One team.<br /><span className="text-gradient-blue">Every growth lever.</span>
           </h2>
         </Reveal>
 
@@ -47,7 +47,7 @@ export function Perspective() {
               as="li"
               key={step.number}
               delay={index * 0.08}
-              className="rounded-2xl bg-[#F6F8FC] p-6 md:p-7"
+              className="border-l-2 border-[#D5E1F5] pl-5 md:border-l-0 md:border-t-2 md:pt-6 md:pl-0"
             >
               <p className="font-ui text-[0.6875rem] font-semibold tracking-[0.14em] text-royal">
                 {step.number} <span className="ml-2 text-slate/70">{step.channels}</span>

@@ -1,46 +1,71 @@
 "use client";
 
-import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import Image from "next/image";
-import { ArrowRight, ArrowUpRight, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { ClipReveal } from "@/components/animations/ClipReveal";
 import { Reveal } from "@/components/animations/Reveal";
 import { categoryLabel, projects } from "@/data/projects";
+import { CaseStudyModal } from "@/components/work/CaseStudyModal";
+import type { ServiceSlug } from "@/lib/types";
 
 export function WorkGrid() {
   const items = projects.filter((project) => !project.isPlaceholder && project.liveUrl);
   const [activeProject, setActiveProject] = useState<(typeof items)[number] | null>(null);
+  const [activeCategory, setActiveCategory] = useState<ServiceSlug | "all">("all");
   const triggerRef = useRef<HTMLButtonElement | null>(null);
-  const closeButtonRef = useRef<HTMLButtonElement>(null);
-  const dialogTitleId = useId();
+  const categories = Array.from(new Set(items.map((project) => project.category)));
+  const visibleItems = activeCategory === "all"
+    ? items
+    : items.filter((project) => project.category === activeCategory);
 
   const closeModal = useCallback(() => {
     setActiveProject(null);
     triggerRef.current?.focus();
   }, []);
 
-  useEffect(() => {
-    if (!activeProject) return;
-
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    closeButtonRef.current?.focus();
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") closeModal();
-    };
-    document.addEventListener("keydown", handleKeyDown);
-
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      document.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [activeProject, closeModal]);
-
   return (
     <>
-      <ul className="mt-9 grid gap-5 md:mt-12 md:grid-cols-2 md:gap-6">
-        {items.map((project, index) => {
+      {categories.length > 1 && <div className="mt-8 flex flex-wrap gap-2 md:mt-10" role="group" aria-label="Filter projects by service">
+        <button
+          type="button"
+          aria-pressed={activeCategory === "all"}
+          onClick={() => setActiveCategory("all")}
+          className={`min-h-11 rounded-full border px-4 text-sm font-semibold transition-colors focus-visible:outline-offset-2 ${
+            activeCategory === "all"
+              ? "border-royal bg-royal text-white"
+              : "border-[#D3DAE5] bg-white text-navy hover:border-royal hover:text-royal"
+          }`}
+        >
+          All projects <span className="ml-1 opacity-75">{items.length}</span>
+        </button>
+        {categories.map((category) => {
+          const count = items.filter((project) => project.category === category).length;
+          const isActive = activeCategory === category;
+
+          return (
+            <button
+              key={category}
+              type="button"
+              aria-pressed={isActive}
+              onClick={() => setActiveCategory(category)}
+              className={`min-h-11 rounded-full border px-4 text-sm font-semibold transition-colors focus-visible:outline-offset-2 ${
+                isActive
+                  ? "border-royal bg-royal text-white"
+                  : "border-[#D3DAE5] bg-white text-navy hover:border-royal hover:text-royal"
+              }`}
+            >
+              {categoryLabel[category]} <span className="ml-1 opacity-75">{count}</span>
+            </button>
+          );
+        })}
+      </div>}
+      {categories.length > 1 && <p className="sr-only" aria-live="polite">
+        Showing {visibleItems.length} of {items.length} projects
+      </p>}
+
+      <ul className="mt-6 grid gap-5 md:grid-cols-2 md:gap-6">
+        {visibleItems.map((project, index) => {
           const image = project.images[0];
           if (!image || !project.liveUrl) return null;
 
@@ -74,7 +99,7 @@ export function WorkGrid() {
                         triggerRef.current = event.currentTarget;
                         setActiveProject(project);
                       }}
-                      className="inline-flex items-center gap-2 rounded-[10px] bg-royal px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#1a43bb] focus-visible:outline-offset-4"
+                      className="button-interactive button-primary inline-flex items-center gap-2 rounded-[10px] px-4 py-2.5 text-sm font-semibold text-white focus-visible:outline-offset-4"
                     >
                       View case study
                       <ArrowRight aria-hidden className="size-4 transition-transform duration-200 group-hover:translate-x-1" />
@@ -97,89 +122,7 @@ export function WorkGrid() {
       </ul>
 
       {activeProject && (
-        <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-navy/65 p-4 backdrop-blur-sm sm:p-6"
-          onClick={closeModal}
-        >
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby={dialogTitleId}
-            className="relative max-h-[96svh] w-full max-w-5xl overflow-y-auto rounded-3xl bg-white shadow-2xl"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <button
-              ref={closeButtonRef}
-              type="button"
-              onClick={closeModal}
-              aria-label="Close case study"
-              className="absolute right-4 top-4 z-10 inline-flex size-10 items-center justify-center rounded-full bg-white/95 text-navy shadow-md transition-colors hover:bg-white hover:text-royal"
-            >
-              <X aria-hidden className="size-5" />
-            </button>
-
-            {activeProject.images[0] && (
-              <div className="relative aspect-[16/7] overflow-hidden bg-[#E8EDF4]">
-                <Image
-                  src={activeProject.images[0].src}
-                  alt={activeProject.images[0].alt}
-                  fill
-                  sizes="(min-width:768px) 768px, 100vw"
-                  className="object-cover object-top"
-                />
-              </div>
-            )}
-
-            <div className="p-6 sm:p-9 md:p-10">
-              <p className="text-[0.6875rem] font-semibold tracking-[0.14em] text-royal">{categoryLabel[activeProject.category]}</p>
-              <h2 id={dialogTitleId} className="mt-2 font-display text-3xl font-bold tracking-tight text-navy sm:text-4xl">
-                {activeProject.name}
-              </h2>
-              <p className="mt-4 max-w-[62ch] text-base leading-relaxed text-slate sm:text-lg">
-                {activeProject.caseStudy?.intro ?? activeProject.summary}
-              </p>
-
-              {activeProject.caseStudy && (
-                <div className="mt-7 grid gap-3 sm:grid-cols-2">
-                  <section className="rounded-2xl bg-[#F4F6F9] p-5 sm:p-6">
-                    <p className="font-ui text-[0.687rem] font-semibold tracking-[0.14em] text-royal">THE CHALLENGE</p>
-                    <p className="mt-3 text-sm leading-relaxed text-slate sm:text-[0.9375rem]">{activeProject.caseStudy.challenge}</p>
-                  </section>
-                  <section className="rounded-2xl bg-[#F4F6F9] p-5 sm:p-6">
-                    <p className="font-ui text-[0.687rem] font-semibold tracking-[0.14em] text-royal">WHAT WE BUILT</p>
-                    <p className="mt-3 text-sm leading-relaxed text-slate sm:text-[0.9375rem]">{activeProject.caseStudy.solution}</p>
-                  </section>
-                </div>
-              )}
-
-              {activeProject.caseStudy?.highlights && (
-                <div className="mt-7">
-                  <h3 className="font-display text-lg font-semibold text-navy">What customers can do</h3>
-                  <ul className="mt-3 grid gap-x-5 gap-y-2 sm:grid-cols-3">
-                    {activeProject.caseStudy.highlights.map((highlight) => (
-                      <li key={highlight} className="flex gap-2 text-sm leading-relaxed text-slate">
-                        <span aria-hidden className="mt-[0.55rem] size-1.5 shrink-0 rounded-full bg-royal" />
-                        {highlight}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-
-              {activeProject.liveUrl && (
-                <a
-                  href={activeProject.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-8 inline-flex items-center gap-2 rounded-[10px] bg-royal px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#1a43bb]"
-                >
-                  Visit live website
-                  <ArrowUpRight aria-hidden className="size-4" />
-                </a>
-              )}
-            </div>
-          </div>
-        </div>
+        <CaseStudyModal project={activeProject} onClose={closeModal} />
       )}
     </>
   );

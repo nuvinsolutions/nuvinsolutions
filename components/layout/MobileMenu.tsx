@@ -85,7 +85,7 @@ export function MobileMenu({
                         onClick={onClose}
                         aria-current={isActive(item.href) ? "page" : undefined}
                         className={cn(
-                          "flex-1 rounded-lg px-3 py-2.5 text-sm font-semibold transition-colors",
+                          "flex min-h-11 flex-1 items-center rounded-lg px-3 py-2.5 text-sm font-semibold transition-colors",
                           isActive(item.href) ? "text-[#1F4FD8]" : "text-navy hover:bg-[#F4F7FC]",
                         )}
                       >
@@ -97,7 +97,7 @@ export function MobileMenu({
                         aria-expanded={servicesOpen}
                         aria-controls="mobile-service-links"
                         onClick={() => setServicesOpen((isOpen) => !isOpen)}
-                        className="inline-flex size-9 items-center justify-center rounded-lg text-navy transition-colors hover:bg-[#F4F7FC]"
+                        className="inline-flex size-11 items-center justify-center rounded-lg text-navy transition-colors hover:bg-[#F4F7FC]"
                       >
                         <ChevronDown aria-hidden className={cn("size-4 transition-transform", servicesOpen && "rotate-180")} />
                       </button>
@@ -109,7 +109,7 @@ export function MobileMenu({
                             <Link
                               href={`/services/${service.slug}`}
                               onClick={onClose}
-                              className="block rounded-lg px-3 py-2 text-sm text-slate transition-colors hover:bg-[#F4F7FC] hover:text-[#1F4FD8]"
+                              className="flex min-h-11 items-center rounded-lg px-3 py-2 text-sm text-slate transition-colors hover:bg-[#F4F7FC] hover:text-[#1F4FD8]"
                             >
                               {service.title}
                             </Link>
@@ -124,7 +124,7 @@ export function MobileMenu({
                     onClick={onClose}
                     aria-current={isActive(item.href) ? "page" : undefined}
                     className={cn(
-                      "block rounded-lg px-3 py-2.5 text-sm font-semibold transition-colors",
+                      "flex min-h-11 items-center rounded-lg px-3 py-2.5 text-sm font-semibold transition-colors",
                       isActive(item.href) ? "text-[#1F4FD8]" : "text-navy hover:bg-[#F4F7FC]",
                     )}
                   >
@@ -136,7 +136,7 @@ export function MobileMenu({
           </ul>
         </nav>
 
-        <Button href="/contact" variant="primary" className="mt-4 h-10 w-full rounded-xl shadow-[0_8px_24px_rgba(31,79,216,0.2)]">
+        <Button href="/contact" variant="primary" className="mt-4 h-11 w-full rounded-xl">
           Let’s Talk
         </Button>
       </div>

@@ -70,8 +70,8 @@ export default function AboutPage() {
                 <span aria-hidden className="size-2 shrink-0 rounded-full bg-royal ring-4 ring-royal/10" />
                 ABOUT NUVIN SOLUTIONS
               </p>
-              <h1 id="about-title" className="hero-title max-w-[18ch]">
-                A Digital Agency Building Websites, SaaS Products &amp; <span className="text-royal">Growth</span>
+              <h1 id="about-title" className="max-w-[18ch] font-display text-[clamp(2.5rem,4.6vw,4.5rem)] leading-[1.04] font-bold tracking-[-0.045em]">
+                A Digital Agency Building Websites, SaaS Products &amp; <span className="text-gradient-blue">Growth</span>
               </h1>
               <p className="text-lg mt-6 max-w-[56ch] text-slate">
                 Nuvin Solutions helps ambitious businesses launch faster, look sharper and grow smarter, with a team that’s easy to work with from anywhere.
@@ -120,7 +120,7 @@ export default function AboutPage() {
         <Container className="grid gap-9 py-16 md:py-20 lg:grid-cols-12 lg:items-start lg:gap-12 lg:py-24">
           <Reveal className="lg:col-span-4 lg:pt-2">
             <p className="mb-5 font-ui text-xs font-semibold tracking-[0.16em] text-royal md:text-sm">WE ARE EVERYWHERE</p>
-            <h2 id="remote-title" className="text-h2 max-w-[13ch]">Work With Us From <span className="text-royal">Anywhere</span></h2>
+            <h2 id="remote-title" className="text-h2 max-w-[13ch]">Work With Us From <span className="text-gradient-blue">Anywhere</span></h2>
             <p className="text-lg mt-5 max-w-[36ch]">Our workflow is built for clients in any timezone.</p>
           </Reveal>
           <div className="grid gap-3 sm:grid-cols-2 lg:col-span-7 lg:col-start-6 lg:gap-4">
@@ -177,7 +177,7 @@ export default function AboutPage() {
               <div aria-hidden className="pointer-events-none absolute -right-32 -top-40 -z-10 size-80 rounded-full bg-[#6FA8FF]/20 blur-3xl" />
               <div className="max-w-2xl">
                 <p className="mb-4 font-ui text-[0.6875rem] font-semibold tracking-[0.18em] text-[#B8D3FF]">THOUGHTFUL BY DESIGN. BUILT FOR REAL BUSINESSES.</p>
-                <h2 id="about-work-title" className="font-display text-2xl leading-tight font-bold tracking-tight text-white sm:text-3xl">See what connected thinking can look like.</h2>
+                <h2 id="about-work-title" className="font-display text-2xl leading-tight font-bold tracking-tight text-white sm:text-3xl">See what connected thinking can look like</h2>
                 <p className="mt-3 max-w-[55ch] text-sm leading-6 text-white/75">Explore real projects shaped around the people who use them and the businesses behind them.</p>
               </div>
               <Link href="/work" className="group mt-7 inline-flex min-h-12 shrink-0 items-center justify-center gap-3 rounded-xl bg-white px-5 text-sm font-semibold text-royal transition-colors hover:bg-[#EAF2FF] lg:mt-0">

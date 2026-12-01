@@ -46,7 +46,7 @@ export function ContactForm() {
 
       <div className="grid gap-5 sm:grid-cols-2">
         <label className="grid gap-2 text-sm font-semibold text-navy">
-          Phone number
+          Phone number <span className="font-normal text-slate">(optional)</span>
           <input name="phone" type="tel" autoComplete="tel" placeholder="+92 300 0000000" className="h-12 rounded-[10px] border border-[#C9D4E5] bg-white px-4 text-sm font-normal text-navy outline-none placeholder:text-[#8997AA] focus:border-royal focus:ring-2 focus:ring-royal/10" />
         </label>
         <label className="grid gap-2 text-sm font-semibold text-navy">
@@ -63,7 +63,7 @@ export function ContactForm() {
       </div>
 
       <label className="grid gap-2 text-sm font-semibold text-navy">
-        Approximate budget
+        Approximate budget <span className="font-normal text-slate">(optional)</span>
         <select name="budget" defaultValue="" className="h-12 rounded-[10px] border border-[#C9D4E5] bg-white px-4 text-sm font-normal text-navy outline-none focus:border-royal focus:ring-2 focus:ring-royal/10">
           <option value="">Choose a range</option>
           <option>PKR 50,000 – 100,000</option>
@@ -79,7 +79,7 @@ export function ContactForm() {
         <textarea required name="message" rows={6} placeholder="What are you building, and what would you like to achieve?" className="resize-y rounded-[10px] border border-[#C9D4E5] bg-white px-4 py-3 text-sm font-normal leading-6 text-navy outline-none placeholder:text-[#8997AA] focus:border-royal focus:ring-2 focus:ring-royal/10" />
       </label>
 
-      <button type="submit" disabled={status === "sending"} className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-[10px] bg-royal px-6 text-[0.9375rem] font-semibold text-white transition-colors duration-200 hover:bg-[#1a43bb] disabled:cursor-not-allowed disabled:opacity-70 sm:w-fit">
+      <button type="submit" disabled={status === "sending"} className="button-interactive button-primary group inline-flex h-12 w-full items-center justify-center gap-2 rounded-[10px] px-6 text-[0.9375rem] font-semibold text-white disabled:cursor-not-allowed disabled:opacity-70 sm:w-fit">
         {status === "sending" ? (
           <>
             <LoaderCircle aria-hidden className="size-4 animate-spin" />

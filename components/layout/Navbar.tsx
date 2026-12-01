@@ -38,7 +38,7 @@ export function Navbar() {
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: DURATION.hero * 0.8, ease: EASE }}
         className={cn(
-          "sticky top-0 z-50 border-b transition-[background-color,border-color,box-shadow] duration-[250ms] ease-nuvin",
+          "navbar-accent-line sticky top-0 z-50 border-b transition-[background-color,border-color,box-shadow] duration-[250ms] ease-nuvin",
           scrolled
             ? "border-[#E9EDF4] bg-white/95 shadow-[0_8px_30px_rgba(11,31,58,0.06)] backdrop-blur-xl"
             : "border-transparent bg-white/85 backdrop-blur-xl",

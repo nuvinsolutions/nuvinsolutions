@@ -18,7 +18,7 @@ export function Reveal({ children, delay = 0, className, immediate = false, as =
   const Comp = m[as];
   const hidden = { opacity: 0, y: reduce ? 0 : DISTANCE.desktop };
   const shown = { opacity: 1, y: 0 };
-  const transition = { duration: reduce ? 0.15 : DURATION.reveal, ease: EASE, delay };
+  const transition = { duration: reduce ? 0 : DURATION.reveal, ease: EASE, delay };
 
   return (
     <Comp

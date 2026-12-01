@@ -10,7 +10,7 @@ export function Process() {
       <Container className="relative">
         <Reveal className="max-w-3xl">
           <p className="mb-5 font-ui text-xs font-semibold tracking-[0.16em] text-sky md:text-sm">HOW WE WORK</p>
-          <h2 id="process-title" className="text-h2 max-w-[17ch] !text-white">
+          <h2 id="process-title" className="home-section-heading text-h2 max-w-[17ch] !text-white">
             {workProcess.title.before}{" "}
             <span className="text-sky">{workProcess.title.emphasis}</span>
           </h2>

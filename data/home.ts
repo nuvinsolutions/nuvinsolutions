@@ -1,11 +1,10 @@
 import type { ServiceSlug } from "@/lib/types";
 
 export const hero = {
-  tagline: "Attract. Engage. Convert.",
-  lines: ["Website development and", "digital marketing", "built to be found."],
-  lead: "We design and build fast, SEO-optimized websites and SaaS products, then run the Google Ads, Meta Ads and social media that bring customers to them.",
-  primaryCta: { label: "Start a Project", href: "/contact" },
-  secondaryCta: { label: "Explore Our Work", href: "/work" },
+  tagline: "Independent digital agency",
+  lines: ["Helping Businesses", "Grow in Digital World"],
+  lead: "We turn business challenges into powerful digital products built to solve real problems and drive growth.",
+  primaryCta: { label: "Get a Quote", href: "/contact" },
 };
 
 export const perspective = {
@@ -33,35 +32,35 @@ export const capabilities = {
       slug: "web-development",
       title: "Web Development",
       graphic: "web",
-      description: "Websites and e-commerce shaped around your business.",
+      description: "Fast, easy-to-use websites that turn visitors into customers.",
       services: ["Business Website Development", "Custom Website Development", "E-commerce Development", "Landing Page Development", "Website Redesign"],
     },
     {
       slug: "saas-development",
       title: "SaaS Development",
       graphic: "saas",
-      description: "Custom products, web apps and integrations.",
+      description: "Custom software that streamlines workflows and scales with your team.",
       services: ["SaaS Product Development", "Custom Web Applications", "Admin Dashboards", "Subscription-based Platforms", "API Integrations"],
     },
     {
       slug: "digital-marketing",
       title: "Digital Marketing",
       graphic: "marketing",
-      description: "SEO, Google Ads and Meta Ads.",
+      description: "SEO and paid campaigns that reach the right audience and drive leads.",
       services: ["Google Ads", "Meta Ads (Facebook & Instagram)", "Search Engine Optimization (SEO)", "Paid Advertising Campaign Management"],
     },
     {
       slug: "social-media-management",
       title: "Social Media Management",
       graphic: "social",
-      description: "Strategy, content and audience engagement.",
+      description: "Consistent social content that keeps your brand visible and engaging.",
       services: ["Social Media Strategy", "Content Planning", "Creative Post Design", "Social Media Management", "Audience Engagement"],
     },
   ] satisfies Capability[],
 };
 
 export const partnership = {
-  title: "One Partner. Multiple Possibilities.",
+  title: "One Partner. Multiple Possibilities",
   lead: "Our services are built to work together. Combine them, and each one makes the others stronger.",
   pairings: [
     {
@@ -99,7 +98,7 @@ export const selectedWork = {
 };
 
 export const workProcess = {
-  title: { before: "A clear path from", emphasis: "brief to launch." },
+  title: { before: "A clear path from", emphasis: "brief to launch" },
   lead: "Each phase has a purpose, a decision, and a clear next step.",
   steps: [
     { title: "Discover", text: "We understand your business, audience, and the outcome this project needs to support.", output: "A focused project brief." },
@@ -111,7 +110,7 @@ export const workProcess = {
 
 export const finalCta = {
   eyebrow: "LET’S TALK ABOUT WHAT’S NEXT",
-  title: { before: "Ready for your next step?", emphasis: "Let’s talk." },
+  title: { before: "Ready for your next step?", emphasis: "Let’s talk" },
   text: "Tell us what you are building or where growth feels stuck. We will help identify a practical next step for your website, product, or marketing.",
   cta: { label: "Tell Us About Your Project", href: "/contact" },
 };

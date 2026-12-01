@@ -19,7 +19,7 @@ export function Partnership() {
       <Container className="grid gap-10 lg:grid-cols-12 lg:gap-16">
         <Reveal className="lg:col-span-5">
           <div className="lg:sticky lg:top-28">
-            <h2 id="partner-title" className="text-h2">
+            <h2 id="partner-title" className="home-section-heading text-h2">
               {partnership.title}
             </h2>
             <p className="text-lead mt-5 max-w-[42ch]">{partnership.lead}</p>

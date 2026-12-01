@@ -103,7 +103,7 @@ export function Footer() {
               </div>
             )}
           </div>
-          <Link href="/contact" className="mt-4 inline-flex min-h-11 items-center gap-3 rounded-xl bg-[#1F4FD8] px-5 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(31,79,216,0.24)] transition hover:bg-[#3567EB] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6FA8FF]">
+          <Link href="/contact" className="button-interactive button-primary mt-4 inline-flex min-h-11 items-center gap-3 rounded-xl px-5 text-sm font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6FA8FF]">
             Start a project <span aria-hidden="true">↗</span>
           </Link>
         </div>

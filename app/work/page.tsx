@@ -22,7 +22,7 @@ export default function WorkPage() {
               SELECTED PROJECTS
             </p>
             <h1 id="work-page-title" className="hero-title max-w-[18ch]">
-              Digital Work Built Around <span className="text-royal">Real Goals</span>
+              Digital Work Built Around <span className="text-gradient-blue">Real Goals</span>
             </h1>
             <p className="text-lg mt-6 max-w-[62ch] text-slate">
               Websites and digital products shaped around the people who use them and the businesses behind them.
@@ -40,7 +40,7 @@ export default function WorkPage() {
           <Reveal className="max-w-3xl">
             <p className="mb-5 font-ui text-xs font-semibold tracking-[0.16em] text-royal md:text-sm">OUR WORK</p>
             <h2 id="work-grid-title" className="text-h2 max-w-[18ch]">
-              Built for purpose. <span className="text-royal">Designed for people.</span>
+              Built for purpose. <span className="text-gradient-blue">Designed for people</span>
             </h2>
           </Reveal>
 
